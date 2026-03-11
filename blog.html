@@ -1,0 +1,1008 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pet Health Blog | Dr. Jaline Sta. Ana | Veterinary Tips &amp; Advice</title>
+  <meta name="description" content="Expert pet health advice, preventive care tips, vaccine guides, and nutrition insights from Dr. Jaline Sta. Ana, veterinarian in Makati, Metro Manila.">
+  <meta name="keywords" content="pet health tips, dog care, cat care, veterinary advice, vaccines, pet nutrition, Philippines vet blog">
+  <meta name="author" content="Dr. Jaline Sta. Ana, DVM">
+  <link rel="canonical" href="https://drjalinevet.com/blog.html">
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Pet Health Blog | Dr. Jaline Sta. Ana | Veterinary Tips & Advice">
+  <meta property="og:description" content="Evidence-based pet health advice, practical tips, and expert insights written in plain language for every pet owner.">
+  <meta property="og:url" content="https://drjalinevet.com/blog.html">
+  <meta property="og:site_name" content="Dr. Jaline Sta. Ana Veterinary Clinic">
+  <meta property="og:image" content="https://drjalinevet.com/images/blog-og.jpg">
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Pet Health Blog | Dr. Jaline Sta. Ana">
+  <meta name="twitter:description" content="Evidence-based pet health advice, practical tips, and expert insights for every pet owner.">
+
+  <!-- Schema.org Blog Markup -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Blog",
+    "name": "Dr. Jaline Sta. Ana Pet Health Blog",
+    "description": "Evidence-based veterinary advice and pet health tips from Dr. Jaline Sta. Ana, DVM",
+    "url": "https://drjalinevet.com/blog.html",
+    "author": {
+      "@type": "Person",
+      "name": "Dr. Jaline Sta. Ana",
+      "jobTitle": "Veterinarian",
+      "worksFor": {
+        "@type": "VeterinaryCare",
+        "name": "Dr. Jaline Sta. Ana Veterinary Clinic"
+      }
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "Dr. Jaline Sta. Ana Veterinary Clinic",
+      "url": "https://drjalinevet.com"
+    }
+  }
+  </script>
+
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'DM Sans', system-ui, sans-serif; background: #FFF9F8; color: #2B1C2A; line-height: 1.6; }
+
+    /* Category filter tabs */
+    .cat-tab {
+      display: inline-flex; align-items: center; padding: 0.5rem 1.125rem;
+      border-radius: 9999px; font-size: 0.8rem; font-weight: 500; cursor: pointer;
+      border: 1.5px solid #E8E0E7; background: #fff; color: #6B5A6A;
+      transition: all 0.18s ease; white-space: nowrap; text-decoration: none;
+    }
+    .cat-tab:hover { border-color: #D4638F; color: #D4638F; background: #FDF2F5; }
+    .cat-tab.active { background: #D4638F; color: white; border-color: #D4638F; }
+
+    /* Blog cards */
+    .blog-card {
+      background: #fff; border-radius: 16px; overflow: hidden;
+      border: 1px solid #E8E0E7; transition: transform 0.22s ease, box-shadow 0.22s ease;
+      display: flex; flex-direction: column;
+    }
+    .blog-card:hover { transform: translateY(-4px); box-shadow: 0 12px 32px rgba(212,99,143,0.12); }
+    .blog-card-img {
+      width: 100%; aspect-ratio: 16/10; background: #FDF2F5;
+      display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+    }
+    .blog-card-body { padding: 1.375rem; display: flex; flex-direction: column; flex: 1; }
+
+    /* Category badge */
+    .cat-badge {
+      display: inline-block; font-size: 0.7rem; font-weight: 600; letter-spacing: 0.06em;
+      text-transform: uppercase; padding: 0.25rem 0.625rem; border-radius: 9999px;
+      background: #FDF2F5; color: #D4638F; margin-bottom: 0.625rem;
+    }
+    .cat-badge.emergency { background: #FEF0EE; color: #C0392B; }
+    .cat-badge.vaccines  { background: #F3F0F8; color: #8B7AAD; }
+    .cat-badge.nutrition { background: #FFF8EE; color: #B07D3A; }
+    .cat-badge.puppy     { background: #F5F0FF; color: #6B4FA6; }
+    .cat-badge.senior    { background: #F0F4FF; color: #3A5FA6; }
+    .cat-badge.conditions{ background: #FFF0F5; color: #A63A5F; }
+    .cat-badge.preventive{ background: #F3F0F8; color: #8B7AAD; }
+
+    /* Read more link */
+    .read-link {
+      display: inline-flex; align-items: center; gap: 0.375rem;
+      font-size: 0.8rem; font-weight: 600; color: #D4638F; text-decoration: none;
+      margin-top: auto; padding-top: 0.875rem;
+    }
+    .read-link:hover { gap: 0.625rem; }
+
+    /* Grid */
+    .blog-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
+    @media (max-width: 960px) { .blog-grid { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 600px) {
+      .blog-grid { grid-template-columns: 1fr; }
+      .featured-inner { flex-direction: column !important; }
+      .featured-img-wrap { width: 100% !important; height: 240px !important; }
+    }
+
+    /* Search */
+    .search-wrap {
+      position: relative; max-width: 560px;
+    }
+    .search-wrap input {
+      width: 100%; padding: 0.875rem 1.25rem 0.875rem 3rem;
+      border-radius: 9999px; border: 1.5px solid #E8E0E7; background: #fff;
+      font-family: 'DM Sans', sans-serif; font-size: 0.9rem; color: #2B1C2A;
+      outline: none; transition: border-color 0.18s;
+    }
+    .search-wrap input:focus { border-color: #D4638F; box-shadow: 0 0 0 3px rgba(212,99,143,0.1); }
+    .search-wrap input::placeholder { color: #9B8A9A; }
+    .search-icon {
+      position: absolute; left: 1rem; top: 50%; transform: translateY(-50%);
+      pointer-events: none; color: #9B8A9A;
+    }
+
+    /* Newsletter */
+    .newsletter-form { display: flex; gap: 0.75rem; flex-wrap: wrap; max-width: 480px; }
+    .newsletter-form input {
+      flex: 1; min-width: 200px; padding: 0.75rem 1.25rem; border-radius: 9999px;
+      border: 1.5px solid #C6D9CC; background: #fff; font-family: 'DM Sans', sans-serif;
+      font-size: 0.875rem; outline: none;
+    }
+    .newsletter-form input:focus { border-color: #8B7AAD; box-shadow: 0 0 0 3px rgba(92,138,106,0.12); }
+    .newsletter-form button {
+      padding: 0.75rem 1.5rem; border-radius: 9999px; background: #8B7AAD;
+      color: white; border: none; font-family: 'DM Sans', sans-serif;
+      font-size: 0.875rem; font-weight: 600; cursor: pointer;
+      transition: background 0.18s;
+    }
+    .newsletter-form button:hover { background: #4A7558; }
+
+    /* Load more */
+    .load-more-btn {
+      display: inline-flex; align-items: center; gap: 0.5rem;
+      padding: 0.875rem 2.25rem; border-radius: 9999px;
+      border: 1.5px solid #D4638F; color: #D4638F; background: transparent;
+      font-family: 'DM Sans', sans-serif; font-size: 0.875rem; font-weight: 600;
+      cursor: pointer; transition: all 0.18s;
+    }
+    .load-more-btn:hover { background: #D4638F; color: white; }
+
+    /* Featured article hover */
+    .featured-card {
+      background: #fff; border-radius: 20px; overflow: hidden;
+      border: 1px solid #E8E0E7; transition: box-shadow 0.22s;
+    }
+    .featured-card:hover { box-shadow: 0 16px 48px rgba(212,99,143,0.12); }
+
+    /* Hidden articles for "load more" */
+    .hidden-article { display: none; }
+
+    /* Scroll reveal */
+    .reveal { opacity: 0; transform: translateY(20px); transition: opacity 0.5s ease, transform 0.5s ease; }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+  </style>
+</head>
+<body>
+
+<!-- ═══════════════════════════════ NAV ═══════════════════════════════ -->
+<nav style="position:sticky;top:0;z-index:1000;background:rgba(255,255,255,0.97);backdrop-filter:blur(12px);border-bottom:1px solid #F2EEF1;box-shadow:0 1px 4px rgba(212,99,143,0.06);" id="mainNav" role="navigation" aria-label="Main navigation">
+  <div class="container" style="max-width:1200px;margin:0 auto;padding:0 clamp(1rem,5vw,2rem);display:flex;align-items:center;justify-content:space-between;height:70px;">
+    <a href="index.html" style="display:flex;align-items:center;gap:10px;text-decoration:none;" aria-label="Dr. Jaline Sta. Ana — Home">
+      <div style="width:40px;height:40px;border-radius:50%;background:#FDF2F5;display:flex;align-items:center;justify-content:center;flex-shrink:0;" aria-hidden="true">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M12 2a5 5 0 100 10A5 5 0 0012 2zm0 12c-5.33 0-8 2.67-8 4v2h16v-2c0-1.33-2.67-4-8-4z" fill="#D4638F"/></svg>
+      </div>
+      <div>
+        <div style="font-family:'Playfair Display',serif;font-size:1rem;font-weight:700;color:#2B1C2A;line-height:1.2;">Dr. Jaline Sta. Ana</div>
+        <div style="font-size:0.68rem;color:#9B8A9A;letter-spacing:0.08em;text-transform:uppercase;">Veterinarian</div>
+      </div>
+    </a>
+    <ul id="navLinks" style="display:flex;gap:2rem;list-style:none;margin:0;padding:0;" role="list">
+      <li><a href="index.html" style="font-size:0.875rem;color:#6B5A6A;text-decoration:none;font-weight:500;">Home</a></li>
+      <li><a href="about.html" style="font-size:0.875rem;color:#6B5A6A;text-decoration:none;font-weight:500;">About</a></li>
+      <li><a href="services.html" style="font-size:0.875rem;color:#6B5A6A;text-decoration:none;font-weight:500;">Services</a></li>
+      <li><a href="blog.html" style="font-size:0.875rem;color:#D4638F;text-decoration:none;font-weight:600;" aria-current="page">Blog</a></li>
+      <li><a href="faq.html" style="font-size:0.875rem;color:#6B5A6A;text-decoration:none;font-weight:500;">FAQ</a></li>
+      <li><a href="contact.html" style="font-size:0.875rem;color:#6B5A6A;text-decoration:none;font-weight:500;">Contact</a></li>
+    </ul>
+    <div style="display:flex;gap:0.75rem;align-items:center;">
+      <a href="booking.html" style="display:inline-flex;align-items:center;padding:0.625rem 1.375rem;background:#D4638F;color:white;border-radius:9999px;font-size:0.8rem;font-weight:600;text-decoration:none;" aria-label="Book an appointment">Book Appointment</a>
+    </div>
+  </div>
+</nav>
+
+<!-- ═══════════════════════════════ HERO ═══════════════════════════════ -->
+<section style="background:linear-gradient(160deg,#FDF2F5 0%,#FFF9F8 60%);padding:clamp(3rem,8vw,5rem) clamp(1rem,5vw,2rem) clamp(2rem,5vw,3.5rem);" aria-labelledby="blog-heading">
+  <div style="max-width:1200px;margin:0 auto;">
+
+    <!-- Breadcrumb -->
+    <nav aria-label="Breadcrumb" style="margin-bottom:1.25rem;">
+      <ol style="list-style:none;padding:0;margin:0;display:flex;align-items:center;gap:0.5rem;font-size:0.8rem;color:#9B8A9A;" role="list">
+        <li><a href="index.html" style="color:#6B5A6A;text-decoration:none;font-weight:500;">Home</a></li>
+        <li aria-hidden="true" style="color:#C8D8D8;">›</li>
+        <li style="color:#D4638F;font-weight:600;" aria-current="page">Blog</li>
+      </ol>
+    </nav>
+
+    <div style="display:flex;align-items:center;gap:0.625rem;margin-bottom:1rem;">
+      <span style="display:inline-flex;align-items:center;gap:0.375rem;font-size:0.72rem;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:#D4638F;background:#FDF2F5;border:1px solid #F5D0DD;padding:0.35rem 0.875rem;border-radius:9999px;">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" fill="#D4638F"/></svg>
+        Pet Health Education
+      </span>
+    </div>
+
+    <h1 id="blog-heading" style="font-family:'Playfair Display',serif;font-size:clamp(2rem,5vw,3rem);font-weight:700;color:#2B1C2A;line-height:1.2;max-width:680px;margin-bottom:1rem;">
+      Your Guide to a Healthier,<br>Happier Pet
+    </h1>
+    <p style="font-size:clamp(0.95rem,2vw,1.05rem);color:#6B5A6A;max-width:600px;line-height:1.7;margin-bottom:2rem;">
+      Evidence-based advice, practical tips, and expert insights from Dr. Jaline — written in plain language for every pet owner.
+    </p>
+
+    <!-- Search Bar -->
+    <div class="search-wrap" role="search">
+      <label for="blogSearch" class="sr-only" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);">Search articles</label>
+      <svg class="search-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+        <circle cx="11" cy="11" r="7" stroke="#9B8A9A" stroke-width="2"/>
+        <path d="M16.5 16.5l4 4" stroke="#9B8A9A" stroke-width="2" stroke-linecap="round"/>
+      </svg>
+      <input type="search" id="blogSearch" placeholder="Search articles..." autocomplete="off" aria-label="Search blog articles">
+    </div>
+
+  </div>
+</section>
+
+<!-- ═══════════════════════════════ CATEGORY FILTER ═══════════════════════════════ -->
+<div style="background:#fff;border-bottom:1px solid #E8E0E7;position:sticky;top:70px;z-index:100;" role="navigation" aria-label="Article categories">
+  <div style="max-width:1200px;margin:0 auto;padding:0 clamp(1rem,5vw,2rem);">
+    <div id="categoryFilter" style="display:flex;gap:0.625rem;padding:0.875rem 0;overflow-x:auto;scrollbar-width:none;" role="list" aria-label="Filter by category">
+      <button class="cat-tab active" data-category="all" role="listitem" aria-pressed="true">All</button>
+      <button class="cat-tab" data-category="pet-health-tips" role="listitem" aria-pressed="false">Pet Health Tips</button>
+      <button class="cat-tab" data-category="preventive-care" role="listitem" aria-pressed="false">Preventive Care</button>
+      <button class="cat-tab" data-category="vaccines" role="listitem" aria-pressed="false">Vaccines</button>
+      <button class="cat-tab" data-category="nutrition" role="listitem" aria-pressed="false">Nutrition</button>
+      <button class="cat-tab" data-category="puppy-kitten-care" role="listitem" aria-pressed="false">Puppy &amp; Kitten Care</button>
+      <button class="cat-tab" data-category="senior-pet-care" role="listitem" aria-pressed="false">Senior Pet Care</button>
+      <button class="cat-tab" data-category="common-conditions" role="listitem" aria-pressed="false">Common Conditions</button>
+      <button class="cat-tab" data-category="emergency-signs" role="listitem" aria-pressed="false">Emergency Signs</button>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════ MAIN CONTENT ═══════════════════════════════ -->
+<main style="max-width:1200px;margin:0 auto;padding:3rem clamp(1rem,5vw,2rem) 4rem;" id="main-content">
+
+  <!-- No results message -->
+  <div id="noResults" style="display:none;text-align:center;padding:4rem 0;" role="status" aria-live="polite">
+    <svg width="48" height="48" viewBox="0 0 24 24" fill="none" style="color:#C8D8D8;margin-bottom:1rem;" aria-hidden="true">
+      <circle cx="11" cy="11" r="7" stroke="#C8D8D8" stroke-width="1.5"/>
+      <path d="M16.5 16.5l4 4" stroke="#C8D8D8" stroke-width="1.5" stroke-linecap="round"/>
+    </svg>
+    <p style="color:#9B8A9A;font-size:0.95rem;">No articles found matching your search.</p>
+  </div>
+
+  <!-- ─── Featured Article ─── -->
+  <article class="featured-card reveal" data-category="pet-health-tips" style="margin-bottom:3rem;" aria-label="Featured article">
+    <div class="featured-inner" style="display:flex;align-items:stretch;">
+      <div class="featured-img-wrap" style="width:42%;flex-shrink:0;overflow:hidden;" aria-hidden="true">
+        <svg width="100%" height="100%" viewBox="0 0 320 220" fill="none" xmlns="http://www.w3.org/2000/svg" style="display:block;">
+          <rect width="320" height="220" fill="#FDF2F5"/>
+          <circle cx="290" cy="-20" r="150" fill="#CCE8E8" opacity="0.4"/>
+          <circle cx="30" cy="220" r="80" fill="#CCE8E8" opacity="0.25"/>
+          <!-- Calendar -->
+          <rect x="55" y="48" width="90" height="100" rx="10" fill="white" opacity="0.72"/>
+          <rect x="55" y="48" width="90" height="28" rx="10" fill="#E891AD" opacity="0.75"/>
+          <rect x="55" y="64" width="90" height="12" rx="0" fill="#E891AD" opacity="0.75"/>
+          <line x1="70" y1="48" x2="70" y2="42" stroke="#3A8080" stroke-width="3" stroke-linecap="round"/>
+          <line x1="125" y1="48" x2="125" y2="42" stroke="#3A8080" stroke-width="3" stroke-linecap="round"/>
+          <circle cx="75" cy="100" r="5" fill="#E891AD" opacity="0.35"/>
+          <circle cx="100" cy="100" r="5" fill="#E891AD" opacity="0.35"/>
+          <circle cx="125" cy="100" r="5" fill="#E891AD" opacity="0.7"/>
+          <circle cx="75" cy="120" r="5" fill="#E891AD" opacity="0.35"/>
+          <circle cx="100" cy="120" r="5" fill="#E891AD" opacity="0.55"/>
+          <circle cx="125" cy="120" r="5" fill="#E891AD" opacity="0.35"/>
+          <!-- Stethoscope -->
+          <path d="M190 52 C216 52 216 80 196 96 C176 112 172 136 172 156 C172 176 186 182 196 176" stroke="#D4638F" stroke-width="7" stroke-linecap="round" fill="none" opacity="0.72"/>
+          <circle cx="196" cy="176" r="13" stroke="#D4638F" stroke-width="4.5" fill="#FDF2F5" opacity="0.9"/>
+          <circle cx="196" cy="176" r="6" fill="#D4638F" opacity="0.5"/>
+          <circle cx="190" cy="52" r="7.5" fill="#D4638F" opacity="0.6"/>
+          <circle cx="212" cy="52" r="7.5" fill="#D4638F" opacity="0.6"/>
+          <!-- Paw prints -->
+          <g opacity="0.14" transform="translate(255 158)">
+            <ellipse cx="0" cy="10" rx="11" ry="13" fill="#D4638F"/>
+            <circle cx="-11" cy="-1" r="6" fill="#D4638F"/>
+            <circle cx="0" cy="-5" r="6" fill="#D4638F"/>
+            <circle cx="11" cy="-1" r="6" fill="#D4638F"/>
+          </g>
+          <g opacity="0.09" transform="translate(278 132)">
+            <ellipse cx="0" cy="7" rx="8" ry="9" fill="#D4638F"/>
+            <circle cx="-8" cy="-1" r="4" fill="#D4638F"/>
+            <circle cx="0" cy="-4" r="4" fill="#D4638F"/>
+            <circle cx="8" cy="-1" r="4" fill="#D4638F"/>
+          </g>
+        </svg>
+      </div>
+      <div style="padding:2.25rem 2.5rem;display:flex;flex-direction:column;justify-content:center;flex:1;">
+        <div style="display:flex;align-items:center;gap:0.75rem;margin-bottom:1rem;">
+          <span class="cat-badge">Pet Health Tips</span>
+          <span style="font-size:0.75rem;color:#9B8A9A;display:flex;align-items:center;gap:0.25rem;">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2" stroke="#9B8A9A" stroke-width="1.5"/><path d="M16 2v4M8 2v4M3 10h18" stroke="#9B8A9A" stroke-width="1.5"/></svg>
+            Featured
+          </span>
+        </div>
+        <h2 style="font-family:'Playfair Display',serif;font-size:clamp(1.3rem,3vw,1.75rem);font-weight:700;color:#2B1C2A;line-height:1.3;margin-bottom:0.875rem;">
+          <a href="blog-single.html" style="color:inherit;text-decoration:none;">When Should You Bring Your Pet to the Vet? A Complete Guide for Pet Owners</a>
+        </h2>
+        <p style="font-size:0.9rem;color:#6B5A6A;line-height:1.75;margin-bottom:1.25rem;">
+          Many pet owners wonder how often they really need to take their pet to the vet. The truth is, routine check-ups are one of the most powerful investments you can make in your pet's health. Early detection of underlying conditions can add years to your pet's life — and save you from costly emergency care down the road...
+        </p>
+        <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:0.75rem;">
+          <div style="display:flex;align-items:center;gap:1rem;font-size:0.78rem;color:#9B8A9A;">
+            <span style="display:flex;align-items:center;gap:0.3rem;">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2" stroke="#9B8A9A" stroke-width="1.5"/><path d="M16 2v4M8 2v4M3 10h18" stroke="#9B8A9A" stroke-width="1.5"/></svg>
+              January 15, 2025
+            </span>
+            <span style="display:flex;align-items:center;gap:0.3rem;">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="9" stroke="#9B8A9A" stroke-width="1.5"/><path d="M12 7v5l3 3" stroke="#9B8A9A" stroke-width="1.5" stroke-linecap="round"/></svg>
+              4 min read
+            </span>
+            <span>By Dr. Jaline Sta. Ana</span>
+          </div>
+          <a href="blog-single.html" class="read-link" style="margin-top:0;padding-top:0;" aria-label="Read article: When Should You Bring Your Pet to the Vet?">
+            Read Article
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7" stroke="#D4638F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+        </div>
+      </div>
+    </div>
+  </article>
+
+  <!-- ─── Section Header ─── -->
+  <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:1.75rem;flex-wrap:wrap;gap:1rem;">
+    <h2 style="font-family:'Playfair Display',serif;font-size:1.5rem;font-weight:700;color:#2B1C2A;" id="articles-heading">Latest Articles</h2>
+    <span id="articleCount" style="font-size:0.8rem;color:#9B8A9A;" aria-live="polite">Showing 9 articles</span>
+  </div>
+
+  <!-- ─── Blog Grid ─── -->
+  <div class="blog-grid" id="blogGrid" role="list" aria-labelledby="articles-heading">
+
+    <!-- Article 1 -->
+    <article class="blog-card reveal" data-category="vaccines" data-title="essential vaccines every dog and cat needs" role="listitem">
+      <div class="blog-card-img" aria-hidden="true" style="background:none;padding:0;">
+        <svg width="100%" height="100%" viewBox="0 0 320 200" fill="none" xmlns="http://www.w3.org/2000/svg" style="display:block;">
+          <rect width="320" height="200" fill="#F3F0F8"/>
+          <circle cx="300" cy="-10" r="130" fill="#B8D8C0" opacity="0.35"/>
+          <circle cx="20" cy="210" r="90" fill="#B8D8C0" opacity="0.22"/>
+          <!-- Shield -->
+          <path d="M160 38 L200 56 L200 106 Q200 140 160 158 Q120 140 120 106 L120 56 Z" fill="white" opacity="0.68"/>
+          <path d="M160 48 L192 63 L192 106 Q192 133 160 148 Q128 133 128 106 L128 63 Z" fill="#8B7AAD" opacity="0.15"/>
+          <!-- Checkmark in shield -->
+          <path d="M141 96 L155 111 L181 82" stroke="#8B7AAD" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+          <!-- Syringe rotated -->
+          <g transform="translate(252 72) rotate(35)">
+            <rect x="-5" y="-32" width="10" height="52" rx="5" fill="#8AC4A0" opacity="0.75"/>
+            <rect x="-9" y="18" width="18" height="14" rx="3" fill="#6AA880" opacity="0.7"/>
+            <rect x="-4" y="32" width="8" height="22" rx="4" fill="#8B7AAD" opacity="0.7"/>
+            <path d="M0 -44 L0 -32" stroke="#8AC4A0" stroke-width="3.5" stroke-linecap="round"/>
+            <line x1="-5" y1="-18" x2="5" y2="-18" stroke="white" stroke-width="2" opacity="0.5"/>
+            <line x1="-5" y1="-4" x2="5" y2="-4" stroke="white" stroke-width="2" opacity="0.5"/>
+            <line x1="-5" y1="10" x2="5" y2="10" stroke="white" stroke-width="2" opacity="0.5"/>
+          </g>
+          <!-- Paw print -->
+          <g opacity="0.12" transform="translate(48 138)">
+            <ellipse cx="0" cy="10" rx="10" ry="12" fill="#8B7AAD"/>
+            <circle cx="-10" cy="-1" r="5.5" fill="#8B7AAD"/>
+            <circle cx="0" cy="-4.5" r="5.5" fill="#8B7AAD"/>
+            <circle cx="10" cy="-1" r="5.5" fill="#8B7AAD"/>
+          </g>
+        </svg>
+      </div>
+      <div class="blog-card-body">
+        <span class="cat-badge vaccines">Vaccines</span>
+        <h3 style="font-family:'Playfair Display',serif;font-size:1.05rem;font-weight:700;color:#2B1C2A;line-height:1.35;margin-bottom:0.625rem;">
+          <a href="blog-single.html" style="color:inherit;text-decoration:none;">Essential Vaccines Every Dog and Cat Needs</a>
+        </h3>
+        <p style="font-size:0.845rem;color:#6B5A6A;line-height:1.7;flex:1;">
+          Vaccinations are one of the most important things you can do for your pet. But which vaccines does your pet actually need? Here's a simple breakdown of core vaccines for dogs and cats and why each one matters...
+        </p>
+        <div style="display:flex;align-items:center;justify-content:space-between;padding-top:0.875rem;border-top:1px solid #F0F4F4;margin-top:auto;">
+          <span style="font-size:0.75rem;color:#9B8A9A;display:flex;align-items:center;gap:0.75rem;">
+            <span>Jan 8, 2025</span>
+            <span style="display:flex;align-items:center;gap:0.25rem;">
+              <svg width="11" height="11" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="9" stroke="#9B8A9A" stroke-width="1.5"/><path d="M12 7v5l3 3" stroke="#9B8A9A" stroke-width="1.5" stroke-linecap="round"/></svg>
+              5 min
+            </span>
+          </span>
+          <a href="blog-single.html" class="read-link" style="padding-top:0;" aria-label="Read: Essential Vaccines Every Dog and Cat Needs">Read →</a>
+        </div>
+      </div>
+    </article>
+
+    <!-- Article 2 -->
+    <article class="blog-card reveal" data-category="emergency-signs" data-title="10 warning signs your pet needs immediate veterinary attention" role="listitem">
+      <div class="blog-card-img" aria-hidden="true" style="background:none;padding:0;">
+        <svg width="100%" height="100%" viewBox="0 0 320 200" fill="none" xmlns="http://www.w3.org/2000/svg" style="display:block;">
+          <rect width="320" height="200" fill="#FEF0EE"/>
+          <circle cx="295" cy="-15" r="120" fill="#F5C8C0" opacity="0.35"/>
+          <circle cx="25" cy="215" r="85" fill="#F5C8C0" opacity="0.22"/>
+          <!-- Alert triangle -->
+          <path d="M160 35 L218 135 L102 135 Z" fill="white" opacity="0.65"/>
+          <path d="M160 50 L210 130 L110 130 Z" fill="#C0392B" opacity="0.12"/>
+          <!-- Exclamation in triangle -->
+          <rect x="157" y="72" width="6" height="34" rx="3" fill="#C0392B" opacity="0.75"/>
+          <circle cx="160" cy="117" r="4.5" fill="#C0392B" opacity="0.75"/>
+          <!-- Heart pulse line -->
+          <polyline points="68,165 90,165 100,148 112,182 124,148 136,165 252,165" stroke="#C0392B" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" fill="none" opacity="0.45"/>
+          <!-- Small cross -->
+          <rect x="252" y="56" width="8" height="28" rx="4" fill="#C0392B" opacity="0.3"/>
+          <rect x="244" y="64" width="24" height="8" rx="4" fill="#C0392B" opacity="0.3"/>
+        </svg>
+      </div>
+      <div class="blog-card-body">
+        <span class="cat-badge emergency">Emergency Signs</span>
+        <h3 style="font-family:'Playfair Display',serif;font-size:1.05rem;font-weight:700;color:#2B1C2A;line-height:1.35;margin-bottom:0.625rem;">
+          <a href="blog-single.html" style="color:inherit;text-decoration:none;">10 Warning Signs Your Pet Needs Immediate Veterinary Attention</a>
+        </h3>
+        <p style="font-size:0.845rem;color:#6B5A6A;line-height:1.7;flex:1;">
+          When your pet is sick, knowing whether you're facing an emergency can be the difference between life and death. Here are the critical signs that mean you need to see a vet right away...
+        </p>
+        <div style="display:flex;align-items:center;justify-content:space-between;padding-top:0.875rem;border-top:1px solid #F0F4F4;margin-top:auto;">
+          <span style="font-size:0.75rem;color:#9B8A9A;display:flex;align-items:center;gap:0.75rem;">
+            <span>Dec 20, 2024</span>
+            <span style="display:flex;align-items:center;gap:0.25rem;">
+              <svg width="11" height="11" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="9" stroke="#9B8A9A" stroke-width="1.5"/><path d="M12 7v5l3 3" stroke="#9B8A9A" stroke-width="1.5" stroke-linecap="round"/></svg>
+              3 min
+            </span>
+          </span>
+          <a href="blog-single.html" class="read-link" style="padding-top:0;" aria-label="Read: 10 Warning Signs Your Pet Needs Immediate Veterinary Attention">Read →</a>
+        </div>
+      </div>
+    </article>
+
+    <!-- Article 3 -->
+    <article class="blog-card reveal" data-category="puppy-kitten-care" data-title="what first-time pet owners absolutely need to know" role="listitem">
+      <div class="blog-card-img" aria-hidden="true" style="background:none;padding:0;">
+        <svg width="100%" height="100%" viewBox="0 0 320 200" fill="none" xmlns="http://www.w3.org/2000/svg" style="display:block;">
+          <rect width="320" height="200" fill="#F5F0FF"/>
+          <circle cx="285" cy="-20" r="130" fill="#D0C0F0" opacity="0.32"/>
+          <circle cx="35" cy="210" r="80" fill="#D0C0F0" opacity="0.2"/>
+          <!-- Large paw print center -->
+          <ellipse cx="160" cy="112" rx="38" ry="44" fill="white" opacity="0.65"/>
+          <circle cx="127" cy="74" r="20" fill="white" opacity="0.65"/>
+          <circle cx="160" cy="65" r="20" fill="white" opacity="0.65"/>
+          <circle cx="193" cy="74" r="20" fill="white" opacity="0.65"/>
+          <ellipse cx="160" cy="112" rx="30" ry="36" fill="#6B4FA6" opacity="0.18"/>
+          <circle cx="127" cy="74" r="16" fill="#6B4FA6" opacity="0.18"/>
+          <circle cx="160" cy="65" r="16" fill="#6B4FA6" opacity="0.18"/>
+          <circle cx="193" cy="74" r="16" fill="#6B4FA6" opacity="0.18"/>
+          <!-- Small heart -->
+          <path d="M255 48 C255 42 248 38 244 44 C240 38 233 42 233 48 C233 56 244 64 244 64 C244 64 255 56 255 48Z" fill="#6B4FA6" opacity="0.4"/>
+          <!-- Small paw bottom left -->
+          <g opacity="0.13" transform="translate(55 148)">
+            <ellipse cx="0" cy="8" rx="9" ry="10" fill="#6B4FA6"/>
+            <circle cx="-9" cy="-1" r="5" fill="#6B4FA6"/>
+            <circle cx="0" cy="-4" r="5" fill="#6B4FA6"/>
+            <circle cx="9" cy="-1" r="5" fill="#6B4FA6"/>
+          </g>
+          <!-- Dots accent -->
+          <circle cx="270" cy="150" r="5" fill="#6B4FA6" opacity="0.12"/>
+          <circle cx="285" cy="162" r="3.5" fill="#6B4FA6" opacity="0.1"/>
+          <circle cx="265" cy="166" r="3" fill="#6B4FA6" opacity="0.08"/>
+        </svg>
+      </div>
+      <div class="blog-card-body">
+        <span class="cat-badge puppy">Puppy &amp; Kitten Care</span>
+        <h3 style="font-family:'Playfair Display',serif;font-size:1.05rem;font-weight:700;color:#2B1C2A;line-height:1.35;margin-bottom:0.625rem;">
+          <a href="blog-single.html" style="color:inherit;text-decoration:none;">What First-Time Pet Owners Absolutely Need to Know</a>
+        </h3>
+        <p style="font-size:0.845rem;color:#6B5A6A;line-height:1.7;flex:1;">
+          Bringing home a new puppy or kitten is one of life's most joyful moments. But it also comes with real responsibilities. Here's an honest, practical guide to setting your new pet up for a long, healthy life...
+        </p>
+        <div style="display:flex;align-items:center;justify-content:space-between;padding-top:0.875rem;border-top:1px solid #F0F4F4;margin-top:auto;">
+          <span style="font-size:0.75rem;color:#9B8A9A;display:flex;align-items:center;gap:0.75rem;">
+            <span>Dec 10, 2024</span>
+            <span style="display:flex;align-items:center;gap:0.25rem;">
+              <svg width="11" height="11" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="9" stroke="#9B8A9A" stroke-width="1.5"/><path d="M12 7v5l3 3" stroke="#9B8A9A" stroke-width="1.5" stroke-linecap="round"/></svg>
+              6 min
+            </span>
+          </span>
+          <a href="blog-single.html" class="read-link" style="padding-top:0;" aria-label="Read: What First-Time Pet Owners Absolutely Need to Know">Read →</a>
+        </div>
+      </div>
+    </article>
+
+    <!-- Article 4 -->
+    <article class="blog-card reveal" data-category="preventive-care" data-title="how often should your pet have a wellness check-up" role="listitem">
+      <div class="blog-card-img" aria-hidden="true" style="background:none;padding:0;">
+        <svg width="100%" height="100%" viewBox="0 0 320 200" fill="none" xmlns="http://www.w3.org/2000/svg" style="display:block;">
+          <rect width="320" height="200" fill="#F3F0F8"/>
+          <circle cx="295" cy="-10" r="125" fill="#B8D8C0" opacity="0.3"/>
+          <!-- Calendar body -->
+          <rect x="90" y="42" width="110" height="118" rx="12" fill="white" opacity="0.7"/>
+          <rect x="90" y="42" width="110" height="32" rx="12" fill="#8B7AAD" opacity="0.68"/>
+          <rect x="90" y="60" width="110" height="14" rx="0" fill="#8B7AAD" opacity="0.68"/>
+          <line x1="112" y1="42" x2="112" y2="34" stroke="#4A7558" stroke-width="3.5" stroke-linecap="round"/>
+          <line x1="178" y1="42" x2="178" y2="34" stroke="#4A7558" stroke-width="3.5" stroke-linecap="round"/>
+          <!-- Calendar grid -->
+          <circle cx="110" cy="98" r="5.5" fill="#8B7AAD" opacity="0.3"/>
+          <circle cx="130" cy="98" r="5.5" fill="#8B7AAD" opacity="0.3"/>
+          <circle cx="150" cy="98" r="5.5" fill="#8B7AAD" opacity="0.6"/>
+          <circle cx="170" cy="98" r="5.5" fill="#8B7AAD" opacity="0.3"/>
+          <circle cx="190" cy="98" r="5.5" fill="#8B7AAD" opacity="0.3"/>
+          <circle cx="110" cy="118" r="5.5" fill="#8B7AAD" opacity="0.3"/>
+          <circle cx="130" cy="118" r="5.5" fill="#8B7AAD" opacity=" 0.55"/>
+          <circle cx="150" cy="118" r="5.5" fill="#8B7AAD" opacity="0.3"/>
+          <circle cx="170" cy="118" r="5.5" fill="#8B7AAD" opacity="0.3"/>
+          <circle cx="190" cy="118" r="5.5" fill="#8B7AAD" opacity="0.3"/>
+          <circle cx="110" cy="138" r="5.5" fill="#8B7AAD" opacity="0.3"/>
+          <circle cx="130" cy="138" r="5.5" fill="#8B7AAD" opacity="0.3"/>
+          <circle cx="150" cy="138" r="5.5" fill="#8B7AAD" opacity="0.3"/>
+          <!-- Medical cross right -->
+          <rect x="234" y="68" width="9" height="30" rx="4.5" fill="#8B7AAD" opacity="0.38"/>
+          <rect x="224" y="78" width="29" height="9" rx="4.5" fill="#8B7AAD" opacity="0.38"/>
+          <!-- Checkmark on calendar highlight -->
+          <path d="M141 58 L147 64 L160 50" stroke="white" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </div>
+      <div class="blog-card-body">
+        <span class="cat-badge preventive">Preventive Care</span>
+        <h3 style="font-family:'Playfair Display',serif;font-size:1.05rem;font-weight:700;color:#2B1C2A;line-height:1.35;margin-bottom:0.625rem;">
+          <a href="blog-single.html" style="color:inherit;text-decoration:none;">How Often Should Your Pet Have a Wellness Check-Up?</a>
+        </h3>
+        <p style="font-size:0.845rem;color:#6B5A6A;line-height:1.7;flex:1;">
+          Wellness visits aren't just for when something's wrong. A regular check-up schedule is your first line of defense against developing health problems — and the single best habit you can build as a pet owner...
+        </p>
+        <div style="display:flex;align-items:center;justify-content:space-between;padding-top:0.875rem;border-top:1px solid #F0F4F4;margin-top:auto;">
+          <span style="font-size:0.75rem;color:#9B8A9A;display:flex;align-items:center;gap:0.75rem;">
+            <span>Nov 30, 2024</span>
+            <span style="display:flex;align-items:center;gap:0.25rem;">
+              <svg width="11" height="11" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="9" stroke="#9B8A9A" stroke-width="1.5"/><path d="M12 7v5l3 3" stroke="#9B8A9A" stroke-width="1.5" stroke-linecap="round"/></svg>
+              4 min
+            </span>
+          </span>
+          <a href="blog-single.html" class="read-link" style="padding-top:0;" aria-label="Read: How Often Should Your Pet Have a Wellness Check-Up?">Read →</a>
+        </div>
+      </div>
+    </article>
+
+    <!-- Article 5 -->
+    <article class="blog-card reveal" data-category="nutrition" data-title="the truth about pet food what labels don't tell you" role="listitem">
+      <div class="blog-card-img" aria-hidden="true" style="background:none;padding:0;">
+        <svg width="100%" height="100%" viewBox="0 0 320 200" fill="none" xmlns="http://www.w3.org/2000/svg" style="display:block;">
+          <rect width="320" height="200" fill="#FFF8EE"/>
+          <circle cx="290" cy="-15" r="130" fill="#E8D0A0" opacity="0.32"/>
+          <circle cx="30" cy="210" r="75" fill="#E8D0A0" opacity="0.2"/>
+          <!-- Pet bowl -->
+          <ellipse cx="160" cy="148" rx="72" ry="18" fill="#E8C880" opacity="0.55"/>
+          <path d="M88 130 Q88 148 160 148 Q232 148 232 130 Q232 90 160 90 Q88 90 88 130Z" fill="white" opacity="0.68"/>
+          <path d="M96 128 Q96 140 160 140 Q224 140 224 128 Q224 98 160 98 Q96 98 96 128Z" fill="#B07D3A" opacity="0.12"/>
+          <!-- Food items in bowl -->
+          <circle cx="148" cy="120" r="10" fill="#E89050" opacity="0.55"/>
+          <circle cx="170" cy="118" r="8" fill="#D4A060" opacity="0.5"/>
+          <circle cx="155" cy="132" r="7" fill="#C88040" opacity="0.45"/>
+          <!-- Fork left -->
+          <g transform="translate(62 55)">
+            <line x1="0" y1="0" x2="0" y2="60" stroke="#B07D3A" stroke-width="4" stroke-linecap="round" opacity="0.45"/>
+            <line x1="-8" y1="0" x2="-8" y2="22" stroke="#B07D3A" stroke-width="3" stroke-linecap="round" opacity="0.45"/>
+            <line x1="8" y1="0" x2="8" y2="22" stroke="#B07D3A" stroke-width="3" stroke-linecap="round" opacity="0.45"/>
+            <path d="M-8 22 Q0 32 8 22" stroke="#B07D3A" stroke-width="3" fill="none" stroke-linecap="round" opacity="0.45"/>
+          </g>
+          <!-- Bar chart accent top right -->
+          <rect x="246" y="88" width="12" height="45" rx="4" fill="#B07D3A" opacity="0.22"/>
+          <rect x="262" y="74" width="12" height="59" rx="4" fill="#B07D3A" opacity="0.22"/>
+          <rect x="278" y="96" width="12" height="37" rx="4" fill="#B07D3A" opacity="0.22"/>
+        </svg>
+      </div>
+      <div class="blog-card-body">
+        <span class="cat-badge nutrition">Nutrition</span>
+        <h3 style="font-family:'Playfair Display',serif;font-size:1.05rem;font-weight:700;color:#2B1C2A;line-height:1.35;margin-bottom:0.625rem;">
+          <a href="blog-single.html" style="color:inherit;text-decoration:none;">The Truth About Pet Food: What Labels Don't Tell You</a>
+        </h3>
+        <p style="font-size:0.845rem;color:#6B5A6A;line-height:1.7;flex:1;">
+          With hundreds of pet food brands lining the shelves, choosing the right food for your pet can feel overwhelming. Here's how to read labels, what ingredients to prioritize, and what marketing buzzwords to ignore...
+        </p>
+        <div style="display:flex;align-items:center;justify-content:space-between;padding-top:0.875rem;border-top:1px solid #F0F4F4;margin-top:auto;">
+          <span style="font-size:0.75rem;color:#9B8A9A;display:flex;align-items:center;gap:0.75rem;">
+            <span>Nov 18, 2024</span>
+            <span style="display:flex;align-items:center;gap:0.25rem;">
+              <svg width="11" height="11" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="9" stroke="#9B8A9A" stroke-width="1.5"/><path d="M12 7v5l3 3" stroke="#9B8A9A" stroke-width="1.5" stroke-linecap="round"/></svg>
+              7 min
+            </span>
+          </span>
+          <a href="blog-single.html" class="read-link" style="padding-top:0;" aria-label="Read: The Truth About Pet Food">Read →</a>
+        </div>
+      </div>
+    </article>
+
+    <!-- Article 6 -->
+    <article class="blog-card reveal" data-category="senior-pet-care" data-title="caring for your senior pet a guide to aging gracefully" role="listitem">
+      <div class="blog-card-img" aria-hidden="true" style="background:none;padding:0;">
+        <svg width="100%" height="100%" viewBox="0 0 320 200" fill="none" xmlns="http://www.w3.org/2000/svg" style="display:block;">
+          <rect width="320" height="200" fill="#F0F4FF"/>
+          <circle cx="285" cy="-20" r="130" fill="#B0C8E8" opacity="0.3"/>
+          <!-- Large paw with heart overlay -->
+          <ellipse cx="155" cy="118" rx="42" ry="50" fill="white" opacity="0.62"/>
+          <circle cx="118" cy="74" r="22" fill="white" opacity="0.62"/>
+          <circle cx="155" cy="64" r="22" fill="white" opacity="0.62"/>
+          <circle cx="192" cy="74" r="22" fill="white" opacity="0.62"/>
+          <ellipse cx="155" cy="118" rx="34" ry="41" fill="#3A5FA6" opacity="0.14"/>
+          <circle cx="118" cy="74" r="18" fill="#3A5FA6" opacity="0.14"/>
+          <circle cx="155" cy="64" r="18" fill="#3A5FA6" opacity="0.14"/>
+          <circle cx="192" cy="74" r="18" fill="#3A5FA6" opacity="0.14"/>
+          <!-- Heart overlaid on paw center -->
+          <path d="M167 108 C167 100 158 95 152 102 C146 95 137 100 137 108 C137 118 152 128 152 128 C152 128 167 118 167 108Z" fill="#3A5FA6" opacity="0.45"/>
+          <!-- Gray circles suggesting age/silver muzzle -->
+          <circle cx="262" cy="58" r="8" fill="#B0C8E8" opacity="0.5"/>
+          <circle cx="276" cy="72" r="6" fill="#B0C8E8" opacity="0.4"/>
+          <circle cx="258" cy="74" r="5" fill="#B0C8E8" opacity="0.35"/>
+          <circle cx="270" cy="85" r="4" fill="#B0C8E8" opacity="0.3"/>
+          <!-- Dots accent -->
+          <circle cx="50" cy="52" r="5" fill="#3A5FA6" opacity="0.1"/>
+          <circle cx="64" cy="62" r="3.5" fill="#3A5FA6" opacity="0.08"/>
+          <circle cx="46" cy="68" r="4" fill="#3A5FA6" opacity="0.08"/>
+        </svg>
+      </div>
+      <div class="blog-card-body">
+        <span class="cat-badge senior">Senior Pet Care</span>
+        <h3 style="font-family:'Playfair Display',serif;font-size:1.05rem;font-weight:700;color:#2B1C2A;line-height:1.35;margin-bottom:0.625rem;">
+          <a href="blog-single.html" style="color:inherit;text-decoration:none;">Caring for Your Senior Pet: A Guide to Aging Gracefully</a>
+        </h3>
+        <p style="font-size:0.845rem;color:#6B5A6A;line-height:1.7;flex:1;">
+          As your pet gets older, their needs change significantly. Senior pets require closer monitoring, adjusted nutrition, and more frequent vet visits. Here's everything you need to know about caring for your aging companion...
+        </p>
+        <div style="display:flex;align-items:center;justify-content:space-between;padding-top:0.875rem;border-top:1px solid #F0F4F4;margin-top:auto;">
+          <span style="font-size:0.75rem;color:#9B8A9A;display:flex;align-items:center;gap:0.75rem;">
+            <span>Nov 5, 2024</span>
+            <span style="display:flex;align-items:center;gap:0.25rem;">
+              <svg width="11" height="11" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="9" stroke="#9B8A9A" stroke-width="1.5"/><path d="M12 7v5l3 3" stroke="#9B8A9A" stroke-width="1.5" stroke-linecap="round"/></svg>
+              5 min
+            </span>
+          </span>
+          <a href="blog-single.html" class="read-link" style="padding-top:0;" aria-label="Read: Caring for Your Senior Pet">Read →</a>
+        </div>
+      </div>
+    </article>
+
+    <!-- Article 7 — hidden, shown on Load More -->
+    <article class="blog-card reveal hidden-article" data-category="common-conditions" data-title="kennel cough in dogs symptoms treatment and prevention" role="listitem">
+      <div class="blog-card-img" aria-hidden="true" style="background:none;padding:0;">
+        <svg width="100%" height="100%" viewBox="0 0 320 200" fill="none" xmlns="http://www.w3.org/2000/svg" style="display:block;">
+          <rect width="320" height="200" fill="#FFF0F5"/>
+          <circle cx="285" cy="-20" r="130" fill="#E8B0C8" opacity="0.3"/>
+          <!-- Dog profile -->
+          <ellipse cx="130" cy="110" rx="52" ry="55" fill="white" opacity="0.62"/>
+          <!-- Dog head shape -->
+          <circle cx="130" cy="90" r="38" fill="#E8B0C8" opacity="0.4"/>
+          <!-- Ear left -->
+          <ellipse cx="103" cy="62" rx="16" ry="24" fill="#E8B0C8" opacity="0.5" transform="rotate(-10,103,62)"/>
+          <!-- Ear right -->
+          <ellipse cx="157" cy="60" rx="16" ry="24" fill="#E8B0C8" opacity="0.5" transform="rotate(10,157,60)"/>
+          <!-- Eye -->
+          <circle cx="122" cy="85" r="6" fill="#A63A5F" opacity="0.45"/>
+          <circle cx="138" cy="85" r="6" fill="#A63A5F" opacity="0.45"/>
+          <!-- Snout -->
+          <ellipse cx="130" cy="100" rx="18" ry="12" fill="white" opacity="0.55"/>
+          <ellipse cx="130" cy="97" rx="8" ry="5" fill="#A63A5F" opacity="0.3"/>
+          <!-- Sound waves right of dog mouth -->
+          <path d="M168 98 Q176 90 168 82" stroke="#A63A5F" stroke-width="3.5" fill="none" stroke-linecap="round" opacity="0.4"/>
+          <path d="M174 104 Q186 90 174 76" stroke="#A63A5F" stroke-width="3" fill="none" stroke-linecap="round" opacity="0.28"/>
+          <path d="M180 109 Q196 90 180 71" stroke="#A63A5F" stroke-width="2.5" fill="none" stroke-linecap="round" opacity="0.18"/>
+          <!-- Medical cross -->
+          <rect x="246" y="60" width="8" height="26" rx="4" fill="#A63A5F" opacity="0.3"/>
+          <rect x="237" y="69" width="26" height="8" rx="4" fill="#A63A5F" opacity="0.3"/>
+          <!-- Paw print bottom left -->
+          <g opacity="0.1" transform="translate(50 148)">
+            <ellipse cx="0" cy="9" rx="9" ry="11" fill="#A63A5F"/>
+            <circle cx="-9" cy="-1" r="5" fill="#A63A5F"/>
+            <circle cx="0" cy="-4" r="5" fill="#A63A5F"/>
+            <circle cx="9" cy="-1" r="5" fill="#A63A5F"/>
+          </g>
+        </svg>
+      </div>
+      <div class="blog-card-body">
+        <span class="cat-badge conditions">Common Conditions</span>
+        <h3 style="font-family:'Playfair Display',serif;font-size:1.05rem;font-weight:700;color:#2B1C2A;line-height:1.35;margin-bottom:0.625rem;">
+          <a href="blog-single.html" style="color:inherit;text-decoration:none;">Kennel Cough in Dogs: Symptoms, Treatment, and Prevention</a>
+        </h3>
+        <p style="font-size:0.845rem;color:#6B5A6A;line-height:1.7;flex:1;">
+          Kennel cough is one of the most common respiratory infections in dogs — and it's highly contagious. Learn how to recognize it, how it's treated, and how the Bordetella vaccine can protect your dog...
+        </p>
+        <div style="display:flex;align-items:center;justify-content:space-between;padding-top:0.875rem;border-top:1px solid #F0F4F4;margin-top:auto;">
+          <span style="font-size:0.75rem;color:#9B8A9A;display:flex;align-items:center;gap:0.75rem;">
+            <span>Oct 22, 2024</span>
+            <span style="display:flex;align-items:center;gap:0.25rem;">
+              <svg width="11" height="11" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="9" stroke="#9B8A9A" stroke-width="1.5"/><path d="M12 7v5l3 3" stroke="#9B8A9A" stroke-width="1.5" stroke-linecap="round"/></svg>
+              4 min
+            </span>
+          </span>
+          <a href="blog-single.html" class="read-link" style="padding-top:0;" aria-label="Read: Kennel Cough in Dogs">Read →</a>
+        </div>
+      </div>
+    </article>
+
+    <!-- Article 8 — hidden -->
+    <article class="blog-card reveal hidden-article" data-category="preventive-care" data-title="deworming 101 why it's essential and how often to do it" role="listitem">
+      <div class="blog-card-img" aria-hidden="true" style="background:none;padding:0;">
+        <svg width="100%" height="100%" viewBox="0 0 320 200" fill="none" xmlns="http://www.w3.org/2000/svg" style="display:block;">
+          <rect width="320" height="200" fill="#F3F0F8"/>
+          <circle cx="285" cy="-15" r="125" fill="#B8D8C0" opacity="0.3"/>
+          <!-- Outer shield -->
+          <path d="M160 32 L210 52 L210 112 Q210 152 160 170 Q110 152 110 112 L110 52 Z" fill="white" opacity="0.65"/>
+          <!-- Inner shield fill -->
+          <path d="M160 44 L200 60 L200 112 Q200 145 160 160 Q120 145 120 112 L120 60 Z" fill="#8B7AAD" opacity="0.12"/>
+          <!-- Paw inside shield -->
+          <g transform="translate(160 108)" opacity="0.6">
+            <ellipse cx="0" cy="14" rx="20" ry="22" fill="#8B7AAD" opacity="0.35"/>
+            <circle cx="-20" cy="0" r="11" fill="#8B7AAD" opacity="0.35"/>
+            <circle cx="0" cy="-6" r="11" fill="#8B7AAD" opacity="0.35"/>
+            <circle cx="20" cy="0" r="11" fill="#8B7AAD" opacity="0.35"/>
+          </g>
+          <!-- Checkmark over shield bottom -->
+          <path d="M138 108 L152 124 L184 92" stroke="#8B7AAD" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" opacity="0.8"/>
+          <!-- Dots accent -->
+          <circle cx="55" cy="65" r="6" fill="#8B7AAD" opacity="0.1"/>
+          <circle cx="70" cy="78" r="4" fill="#8B7AAD" opacity="0.08"/>
+          <circle cx="50" cy="82" r="4.5" fill="#8B7AAD" opacity="0.08"/>
+          <circle cx="264" cy="148" r="5" fill="#8B7AAD" opacity="0.1"/>
+          <circle cx="278" cy="158" r="3.5" fill="#8B7AAD" opacity="0.08"/>
+        </svg>
+      </div>
+      <div class="blog-card-body">
+        <span class="cat-badge preventive">Preventive Care</span>
+        <h3 style="font-family:'Playfair Display',serif;font-size:1.05rem;font-weight:700;color:#2B1C2A;line-height:1.35;margin-bottom:0.625rem;">
+          <a href="blog-single.html" style="color:inherit;text-decoration:none;">Deworming 101: Why It's Essential and How Often to Do It</a>
+        </h3>
+        <p style="font-size:0.845rem;color:#6B5A6A;line-height:1.7;flex:1;">
+          Intestinal parasites are extremely common in Philippine pets, especially puppies and kittens. Regular deworming protects your pet — and your family. Here's what you need to know...
+        </p>
+        <div style="display:flex;align-items:center;justify-content:space-between;padding-top:0.875rem;border-top:1px solid #F0F4F4;margin-top:auto;">
+          <span style="font-size:0.75rem;color:#9B8A9A;display:flex;align-items:center;gap:0.75rem;">
+            <span>Oct 10, 2024</span>
+            <span style="display:flex;align-items:center;gap:0.25rem;">
+              <svg width="11" height="11" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="9" stroke="#9B8A9A" stroke-width="1.5"/><path d="M12 7v5l3 3" stroke="#9B8A9A" stroke-width="1.5" stroke-linecap="round"/></svg>
+              3 min
+            </span>
+          </span>
+          <a href="blog-single.html" class="read-link" style="padding-top:0;" aria-label="Read: Deworming 101">Read →</a>
+        </div>
+      </div>
+    </article>
+
+    <!-- Article 9 — hidden -->
+    <article class="blog-card reveal hidden-article" data-category="nutrition" data-title="can dogs eat human food the complete safe and unsafe list" role="listitem">
+      <div class="blog-card-img" aria-hidden="true" style="background:none;padding:0;">
+        <svg width="100%" height="100%" viewBox="0 0 320 200" fill="none" xmlns="http://www.w3.org/2000/svg" style="display:block;">
+          <rect width="320" height="200" fill="#FFF8EE"/>
+          <circle cx="280" cy="-20" r="130" fill="#E8D0A0" opacity="0.3"/>
+          <!-- Two columns: safe left, unsafe right -->
+          <!-- Left column header (safe) -->
+          <rect x="55" y="38" width="90" height="130" rx="10" fill="white" opacity="0.62"/>
+          <rect x="55" y="38" width="90" height="26" rx="10" fill="#8B7AAD" opacity="0.6"/>
+          <rect x="55" y="51" width="90" height="13" rx="0" fill="#8B7AAD" opacity="0.6"/>
+          <!-- Checkmarks in left col -->
+          <path d="M72 82 L78 88 L90 74" stroke="#8B7AAD" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+          <line x1="98" y1="81" x2="132" y2="81" stroke="#B8D8C0" stroke-width="2.5" stroke-linecap="round"/>
+          <path d="M72 102 L78 108 L90 94" stroke="#8B7AAD" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+          <line x1="98" y1="101" x2="132" y2="101" stroke="#B8D8C0" stroke-width="2.5" stroke-linecap="round"/>
+          <path d="M72 122 L78 128 L90 114" stroke="#8B7AAD" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+          <line x1="98" y1="121" x2="132" y2="121" stroke="#B8D8C0" stroke-width="2.5" stroke-linecap="round"/>
+          <!-- Right column header (unsafe) -->
+          <rect x="172" y="38" width="90" height="130" rx="10" fill="white" opacity="0.62"/>
+          <rect x="172" y="38" width="90" height="26" rx="10" fill="#C0392B" opacity="0.55"/>
+          <rect x="172" y="51" width="90" height="13" rx="0" fill="#C0392B" opacity="0.55"/>
+          <!-- X marks in right col -->
+          <line x1="187" y1="76" x2="199" y2="88" stroke="#C0392B" stroke-width="2.5" stroke-linecap="round"/>
+          <line x1="199" y1="76" x2="187" y2="88" stroke="#C0392B" stroke-width="2.5" stroke-linecap="round"/>
+          <line x1="242" y1="81" x2="247" y2="81" stroke="#F5C0B8" stroke-width="2.5" stroke-linecap="round"/>
+          <line x1="187" y1="96" x2="199" y2="108" stroke="#C0392B" stroke-width="2.5" stroke-linecap="round"/>
+          <line x1="199" y1="96" x2="187" y2="108" stroke="#C0392B" stroke-width="2.5" stroke-linecap="round"/>
+          <line x1="242" y1="101" x2="247" y2="101" stroke="#F5C0B8" stroke-width="2.5" stroke-linecap="round"/>
+          <line x1="187" y1="116" x2="199" y2="128" stroke="#C0392B" stroke-width="2.5" stroke-linecap="round"/>
+          <line x1="199" y1="116" x2="187" y2="128" stroke="#C0392B" stroke-width="2.5" stroke-linecap="round"/>
+          <line x1="242" y1="121" x2="247" y2="121" stroke="#F5C0B8" stroke-width="2.5" stroke-linecap="round"/>
+          <!-- Column labels in header -->
+          <text x="100" y="56" text-anchor="middle" fill="white" font-size="10" font-weight="600" opacity="0.9">SAFE</text>
+          <text x="217" y="56" text-anchor="middle" fill="white" font-size="10" font-weight="600" opacity="0.9">UNSAFE</text>
+          <!-- Dog outline bottom right -->
+          <g opacity="0.12" transform="translate(270 148)">
+            <ellipse cx="0" cy="8" rx="8" ry="10" fill="#B07D3A"/>
+            <circle cx="-8" cy="-1" r="4" fill="#B07D3A"/>
+            <circle cx="0" cy="-4" r="4" fill="#B07D3A"/>
+            <circle cx="8" cy="-1" r="4" fill="#B07D3A"/>
+          </g>
+        </svg>
+      </div>
+      <div class="blog-card-body">
+        <span class="cat-badge nutrition">Nutrition</span>
+        <h3 style="font-family:'Playfair Display',serif;font-size:1.05rem;font-weight:700;color:#2B1C2A;line-height:1.35;margin-bottom:0.625rem;">
+          <a href="blog-single.html" style="color:inherit;text-decoration:none;">Can Dogs Eat Human Food? The Complete Safe &amp; Unsafe List</a>
+        </h3>
+        <p style="font-size:0.845rem;color:#6B5A6A;line-height:1.7;flex:1;">
+          Many pet owners share food with their dogs without realizing the risks. Some human foods are harmless, others are toxic. Here's the definitive list of what's safe and what to never feed your dog...
+        </p>
+        <div style="display:flex;align-items:center;justify-content:space-between;padding-top:0.875rem;border-top:1px solid #F0F4F4;margin-top:auto;">
+          <span style="font-size:0.75rem;color:#9B8A9A;display:flex;align-items:center;gap:0.75rem;">
+            <span>Sep 28, 2024</span>
+            <span style="display:flex;align-items:center;gap:0.25rem;">
+              <svg width="11" height="11" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="9" stroke="#9B8A9A" stroke-width="1.5"/><path d="M12 7v5l3 3" stroke="#9B8A9A" stroke-width="1.5" stroke-linecap="round"/></svg>
+              5 min
+            </span>
+          </span>
+          <a href="blog-single.html" class="read-link" style="padding-top:0;" aria-label="Read: Can Dogs Eat Human Food?">Read →</a>
+        </div>
+      </div>
+    </article>
+
+  </div><!-- /blogGrid -->
+
+  <!-- ─── Load More ─── -->
+  <div style="text-align:center;margin-top:2.5rem;" id="loadMoreWrapper">
+    <button class="load-more-btn" id="loadMoreBtn" aria-label="Load more articles">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 5v14M5 12l7 7 7-7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      Load More Articles
+    </button>
+  </div>
+
+</main>
+
+<!-- ═══════════════════════════════ NEWSLETTER ═══════════════════════════════ -->
+<section style="background:#F3F0F8;padding:clamp(3rem,6vw,4.5rem) clamp(1rem,5vw,2rem);" aria-labelledby="newsletter-heading">
+  <div style="max-width:700px;margin:0 auto;text-align:center;">
+    <div style="width:52px;height:52px;background:#fff;border-radius:50%;display:flex;align-items:center;justify-content:center;margin:0 auto 1.25rem;box-shadow:0 2px 8px rgba(92,138,106,0.15);" aria-hidden="true">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M20 4H4a2 2 0 00-2 2v12a2 2 0 002 2h16a2 2 0 002-2V6a2 2 0 00-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z" fill="#8B7AAD"/></svg>
+    </div>
+    <h3 id="newsletter-heading" style="font-family:'Playfair Display',serif;font-size:clamp(1.4rem,3vw,1.875rem);font-weight:700;color:#2B1C2A;margin-bottom:0.75rem;">
+      Get Pet Health Tips in Your Inbox
+    </h3>
+    <p style="font-size:0.95rem;color:#6B5A6A;line-height:1.7;margin-bottom:1.875rem;">
+      Join hundreds of Filipino pet owners who receive Dr. Jaline's practical pet care advice every month.
+    </p>
+    <form class="newsletter-form" id="newsletterForm" style="justify-content:center;" aria-label="Newsletter signup" novalidate>
+      <label for="newsletterEmail" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);">Email address</label>
+      <input type="email" id="newsletterEmail" name="email" placeholder="Your email address" required autocomplete="email" aria-required="true">
+      <button type="submit" aria-label="Subscribe to newsletter">Subscribe</button>
+    </form>
+    <p style="font-size:0.75rem;color:#9B8A9A;margin-top:0.875rem;">No spam, unsubscribe anytime. Your privacy is respected.</p>
+    <div id="newsletterSuccess" style="display:none;margin-top:1rem;padding:0.75rem 1.25rem;background:#fff;border-radius:9999px;border:1px solid #C6D9CC;color:#8B7AAD;font-size:0.875rem;font-weight:500;" role="status" aria-live="polite">
+      Thank you! You've been subscribed successfully.
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════ FOOTER ═══════════════════════════════ -->
+<footer style="background:#2B1C2A;color:rgba(255,255,255,0.7);padding:4rem 0 0;" role="contentinfo">
+  <div style="max-width:1200px;margin:0 auto;padding:0 clamp(1rem,5vw,2rem);">
+    <div style="display:grid;grid-template-columns:2fr 1fr 1fr 1.5fr;gap:3rem;padding-bottom:3rem;border-bottom:1px solid rgba(255,255,255,0.1);">
+      <div>
+        <div style="font-family:'Playfair Display',serif;font-size:1.25rem;font-weight:700;color:white;margin-bottom:0.75rem;">Dr. Jaline Sta. Ana</div>
+        <p style="font-size:0.875rem;line-height:1.7;margin-bottom:1.5rem;margin-top:0;">Dr. Jaline Sta. Ana, DVM — Makati, Metro Manila.</p>
+        <div style="display:flex;gap:0.75rem;">
+          <a href="#" style="width:38px;height:38px;border-radius:50%;background:rgba(255,255,255,0.1);display:flex;align-items:center;justify-content:center;color:white;text-decoration:none;font-size:0.8rem;" aria-label="Facebook">f</a>
+          <a href="#" style="width:38px;height:38px;border-radius:50%;background:rgba(255,255,255,0.1);display:flex;align-items:center;justify-content:center;color:white;text-decoration:none;font-size:0.8rem;" aria-label="Instagram">ig</a>
+        </div>
+      </div>
+      <div>
+        <h4 style="color:white;font-size:0.72rem;font-weight:700;text-transform:uppercase;letter-spacing:0.12em;margin:0 0 1rem;">Quick Links</h4>
+        <ul style="list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:0.6rem;" role="list">
+          <li><a href="index.html" style="color:rgba(255,255,255,0.65);font-size:0.875rem;text-decoration:none;">Home</a></li>
+          <li><a href="about.html" style="color:rgba(255,255,255,0.65);font-size:0.875rem;text-decoration:none;">About</a></li>
+          <li><a href="services.html" style="color:rgba(255,255,255,0.65);font-size:0.875rem;text-decoration:none;">Services</a></li>
+          <li><a href="booking.html" style="color:rgba(255,255,255,0.65);font-size:0.875rem;text-decoration:none;">Book Appointment</a></li>
+          <li><a href="blog.html" style="color:rgba(255,255,255,0.65);font-size:0.875rem;text-decoration:none;">Blog</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4 style="color:white;font-size:0.72rem;font-weight:700;text-transform:uppercase;letter-spacing:0.12em;margin:0 0 1rem;">Services</h4>
+        <ul style="list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:0.6rem;" role="list">
+          <li><a href="services.html" style="color:rgba(255,255,255,0.65);font-size:0.875rem;text-decoration:none;">Preventive Care</a></li>
+          <li><a href="services.html" style="color:rgba(255,255,255,0.65);font-size:0.875rem;text-decoration:none;">Vaccinations</a></li>
+          <li><a href="services.html" style="color:rgba(255,255,255,0.65);font-size:0.875rem;text-decoration:none;">Diagnostics</a></li>
+          <li><a href="services.html" style="color:rgba(255,255,255,0.65);font-size:0.875rem;text-decoration:none;">Deworming</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4 style="color:white;font-size:0.72rem;font-weight:700;text-transform:uppercase;letter-spacing:0.12em;margin:0 0 1rem;">Contact</h4>
+        <div style="display:flex;flex-direction:column;gap:0.6rem;font-size:0.875rem;">
+          <div>123 Veterinary Lane, Makati City</div>
+          <div>+63 912 345 6789</div>
+          <div>hello@drjalinevet.com</div>
+          <div style="margin-top:0.75rem;font-size:0.8rem;">
+            <div style="color:rgba(255,255,255,0.9);font-weight:600;margin-bottom:0.4rem;">Hours</div>
+            <div>Mon–Fri: 8:00 AM – 6:00 PM</div>
+            <div>Sat: 9:00 AM – 3:00 PM</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div style="display:flex;justify-content:space-between;align-items:center;padding:1.5rem 0;font-size:0.78rem;flex-wrap:wrap;gap:0.75rem;">
+      <p style="margin:0;">&copy; 2025 Dr. Jaline Sta. Ana Veterinary Clinic. All rights reserved.</p>
+      <div style="display:flex;gap:1.5rem;"><a href="#" style="color:rgba(255,255,255,0.45);text-decoration:none;">Privacy</a><a href="#" style="color:rgba(255,255,255,0.45);text-decoration:none;">Terms</a></div>
+    </div>
+  </div>
+</footer>
+
+<script src="js/main.js" defer></script>
+<script>
+(function() {
+  'use strict';
+
+  // ── Scroll Reveal ──
+  const revealEls = document.querySelectorAll('.reveal');
+  const revealObs = new IntersectionObserver(function(entries) {
+    entries.forEach(function(entry) {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+        revealObs.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.08 });
+  revealEls.forEach(function(el) { revealObs.observe(el); });
+
+  // ── Category Filter ──
+  var currentCategory = 'all';
+  var currentSearch = '';
+
+  function normalizeCategory(str) {
+    return str.toLowerCase().replace(/\s+/g, '-').replace(/[^a-z0-9-]/g, '');
+  }
+
+  function filterArticles() {
+    var articles = document.querySelectorAll('#blogGrid article');
+    var visible = 0;
+    articles.forEach(function(article) {
+      var cat = article.getAttribute('data-category') || '';
+      var title = (article.getAttribute('data-title') || '').toLowerCase();
+      var catMatch = currentCategory === 'all' || cat === currentCategory;
+      var searchMatch = currentSearch === '' || title.includes(currentSearch.toLowerCase());
+      if (catMatch && searchMatch) {
+        article.style.display = '';
+        visible++;
+      } else {
+        article.style.display = 'none';
+      }
+    });
+    var countEl = document.getElementById('articleCount');
+    if (countEl) countEl.textContent = 'Showing ' + visible + ' article' + (visible !== 1 ? 's' : '');
+    var noResults = document.getElementById('noResults');
+    if (noResults) noResults.style.display = visible === 0 ? 'block' : 'none';
+  }
+
+  var tabBtns = document.querySelectorAll('.cat-tab');
+  tabBtns.forEach(function(btn) {
+    btn.addEventListener('click', function() {
+      tabBtns.forEach(function(b) { b.classList.remove('active'); b.setAttribute('aria-pressed', 'false'); });
+      btn.classList.add('active');
+      btn.setAttribute('aria-pressed', 'true');
+      currentCategory = btn.getAttribute('data-category') || 'all';
+      filterArticles();
+    });
+  });
+
+  // ── Search ──
+  var searchInput = document.getElementById('blogSearch');
+  if (searchInput) {
+    searchInput.addEventListener('input', function() {
+      currentSearch = this.value.trim();
+      filterArticles();
+    });
+  }
+
+  // ── Load More ──
+  var loadMoreBtn = document.getElementById('loadMoreBtn');
+  if (loadMoreBtn) {
+    loadMoreBtn.addEventListener('click', function() {
+      var hidden = document.querySelectorAll('.hidden-article');
+      hidden.forEach(function(el) {
+        el.classList.remove('hidden-article');
+        el.style.display = '';
+        // Trigger reveal
+        setTimeout(function() { el.classList.add('visible'); }, 50);
+      });
+      loadMoreBtn.parentElement.style.display = 'none';
+      filterArticles();
+    });
+  }
+
+  // ── Newsletter ──
+  var newsletterForm = document.getElementById('newsletterForm');
+  if (newsletterForm) {
+    newsletterForm.addEventListener('submit', function(e) {
+      e.preventDefault();
+      var emailInput = document.getElementById('newsletterEmail');
+      if (!emailInput || !emailInput.value.includes('@')) {
+        emailInput.style.borderColor = '#C0392B';
+        emailInput.focus();
+        return;
+      }
+      newsletterForm.style.display = 'none';
+      var successEl = document.getElementById('newsletterSuccess');
+      if (successEl) successEl.style.display = 'block';
+    });
+  }
+
+})();
+</script>
+</body>
+</html>
