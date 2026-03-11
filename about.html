@@ -356,25 +356,16 @@
       width: 100%;
       aspect-ratio: 4 / 5;
       max-height: 540px;
-      background: linear-gradient(145deg, var(--clr-primary-subtle) 0%, #D4ECEC 60%, #C8E6E6 100%);
       border-radius: var(--radius-2xl);
       box-shadow: var(--shadow-xl);
-      display: flex;
-      align-items: center;
-      justify-content: center;
       position: relative;
       overflow: hidden;
     }
-    .intro-image::before {
-      content: '';
-      position: absolute;
-      inset: 0;
-      background: radial-gradient(ellipse at 30% 30%, rgba(255,255,255,.5) 0%, transparent 60%);
-    }
-    .intro-image-icon {
-      position: relative;
-      z-index: 1;
-      opacity: 0.5;
+    .intro-image img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 15%;
     }
     .intro-dvm-badge {
       position: absolute;
@@ -1037,18 +1028,8 @@
 
           <!-- Image -->
           <div class="intro-image-wrap">
-            <div class="intro-image" role="img" aria-label="Dr. Jaline Sta. Ana photo placeholder">
-              <svg class="intro-image-icon" width="180" height="180" viewBox="0 0 180 180" fill="none" xmlns="http://www.w3.org/2000/svg">
-                <!-- Doctor silhouette -->
-                <circle cx="90" cy="62" r="32" fill="#D4638F" opacity="0.25"/>
-                <ellipse cx="90" cy="148" rx="56" ry="38" fill="#D4638F" opacity="0.18"/>
-                <!-- Stethoscope hint -->
-                <path d="M72 100 Q68 118 76 126 Q86 136 90 136 Q94 136 104 126 Q112 118 108 100" stroke="#D4638F" stroke-width="4" fill="none" opacity="0.35" stroke-linecap="round"/>
-                <circle cx="90" cy="138" r="5" fill="#D4638F" opacity="0.4"/>
-                <!-- Paw accents -->
-                <circle cx="140" cy="50" r="8" fill="#D4638F" opacity="0.15"/>
-                <circle cx="42" cy="120" r="6" fill="#D4638F" opacity="0.12"/>
-              </svg>
+            <div class="intro-image">
+              <img src="imgi_20_640828988_18569586040036572_2719882906507846370_n.png" alt="Dr. Jaline Sta. Ana with her dogs">
             </div>
             <div class="intro-dvm-badge">
               <div class="intro-dvm-badge-icon"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M5 13.18v4L12 21l7-3.82v-4L12 17l-7-3.82zM12 3L1 9l11 6 9-4.91V17h2V9L12 3z"/></svg></div>

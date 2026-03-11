@@ -409,20 +409,20 @@
     .hero-blob-bg {
       position: absolute;
       inset: 0;
-      background: radial-gradient(ellipse at 40% 40%, #FDF2F5 0%, #D4ECEC 60%, #C0E0E0 100%);
+      background: radial-gradient(ellipse at 40% 40%, #FDF2F5 0%, #F5D0DD 60%, #E891AD 100%);
       border-radius: 60% 40% 55% 45% / 50% 60% 40% 55%;
     }
     .hero-blob-inner {
       position: absolute;
       inset: 28px;
-      background: radial-gradient(ellipse at 55% 45%, rgba(255,255,255,.9) 0%, rgba(238,247,247,.6) 100%);
       border-radius: 55% 45% 50% 50% / 55% 45% 55% 45%;
-      display: flex;
-      align-items: center;
-      justify-content: center;
+      overflow: hidden;
     }
-    .hero-paw-icon {
-      opacity: 0.55;
+    .hero-blob-inner img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 15%;
     }
     .hero-blob-accent {
       position: absolute;
@@ -1231,15 +1231,7 @@
             <div class="hero-blob-accent"></div>
             <div class="hero-blob-accent2"></div>
             <div class="hero-blob-inner">
-              <!-- Paw SVG -->
-              <svg class="hero-paw-icon" width="140" height="140" viewBox="0 0 140 140" fill="none" xmlns="http://www.w3.org/2000/svg">
-                <ellipse cx="70" cy="82" rx="32" ry="28" fill="#D4638F" opacity="0.18"/>
-                <ellipse cx="70" cy="80" rx="22" ry="20" fill="#D4638F" opacity="0.3"/>
-                <circle cx="50" cy="52" r="10" fill="#D4638F" opacity="0.3"/>
-                <circle cx="91" cy="52" r="10" fill="#D4638F" opacity="0.3"/>
-                <circle cx="38" cy="68" r="8"  fill="#D4638F" opacity="0.25"/>
-                <circle cx="102" cy="68" r="8" fill="#D4638F" opacity="0.25"/>
-              </svg>
+              <img src="imgi_20_640828988_18569586040036572_2719882906507846370_n.png" alt="Dr. Jaline Sta. Ana with her dogs">
             </div>
             <!-- Floating badge -->
             <div class="hero-badge-float">
